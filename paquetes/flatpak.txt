@@ -1,0 +1,2 @@
+com.vysp3r.ProtonPlus
+org.vinegarhq.Sober

@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Oracle SQL Developer
+Comment=Oracle Database SQL Developer
+Exec=env JAVA_HOME=/usr/lib/jvm/java-17-openjdk sh /home/daaln/Aplicaciones/OracleSQLDeveloper/sqldeveloper/sqldeveloper.sh
+Icon=/home/daaln/.local/share/icons/oracle-sin-fondo.png
+Terminal=false
+Categories=Development;Database;

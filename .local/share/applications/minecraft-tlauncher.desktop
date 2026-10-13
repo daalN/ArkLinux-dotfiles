@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Minecraft
+Comment=Minecraft TLauncher
+Exec=env MESA_GL_VERSION_OVERRIDE=4.6COMPAT java -jar /home/daaln/Games/TLauncher/TLauncher.jar
+Path=/home/daaln/Games/TLauncher
+Icon=/home/daaln/.local/share/icons/FairyWren_Dark/apps/minecraft.svg
+Terminal=false
+Categories=Game;
+StartupNotify=true

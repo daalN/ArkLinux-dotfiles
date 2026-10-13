@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Warcraft III
+Exec=wine "/home/daaln/KEVIN/Warcradt/Warcraft III/Warcraft III.exe" -opengl -window
+Path=/home/daaln/KEVIN/Warcradt/Warcraft III
+Icon=applications-games
+Terminal=false
+Categories=Game;

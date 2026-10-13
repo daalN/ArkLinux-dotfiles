@@ -1,0 +1,56 @@
+{
+  "nextId": 12,
+  "boardFull": true,
+  "laidScale": 1,
+  "preset": "",
+  "saved": [],
+  "last": [
+    {
+      "uid": "w1",
+      "type": "system",
+      "variant": "bars",
+      "wx": 52,
+      "wy": 109,
+      "bw": 300,
+      "bh": 170,
+      "pinned": false,
+      "zoom": 1,
+      "zOrder": 2,
+      "screenName": "",
+      "opts": {
+        "showCpu": true,
+        "showRam": true,
+        "showDisk": true,
+        "showTemp": false,
+        "showGpu": false,
+        "interval": "2",
+        "tone": "auto"
+      }
+    }
+  ],
+  "stash": [],
+  "instances": [
+    {
+      "uid": "w11",
+      "type": "system",
+      "variant": "bars",
+      "wx": 31,
+      "wy": 73,
+      "bw": 300,
+      "bh": 170,
+      "pinned": false,
+      "zoom": 1,
+      "zOrder": 16,
+      "screenName": "",
+      "opts": {
+        "showCpu": true,
+        "showRam": true,
+        "showDisk": true,
+        "showTemp": false,
+        "showGpu": false,
+        "interval": "2",
+        "tone": "auto"
+      }
+    }
+  ]
+}

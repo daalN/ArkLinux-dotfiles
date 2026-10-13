@@ -1,0 +1,4 @@
+brave-bin
+paru
+paru-debug
+python-pywal

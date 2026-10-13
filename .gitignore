@@ -1,0 +1,13 @@
+*.log
+*.bak
+*.bak-*
+**/.cache/
+**/cache/
+**/logs/
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+.config/fish/fish_variables

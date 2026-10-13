@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Warcraft III - The Frozen Throne
+Exec=wine "/home/daaln/KEVIN/Warcradt/Warcraft III/Frozen Throne.exe" -opengl -window
+Path=/home/daaln/KEVIN/Warcradt/Warcraft III
+Icon=applications-games
+Terminal=false
+Categories=Game;

@@ -1,0 +1,60 @@
+{
+    "pinnedApps": [
+        {
+            "appId": "brave-browser",
+            "appKey": "brave-browser",
+            "command": "brave",
+            "iconName": "brave-desktop",
+            "name": "Brave"
+        },
+        {
+            "appId": "minecraft-tlauncher",
+            "appKey": "minecraft-tlauncher",
+            "command": "java -jar /home/daaln/Games/TLauncher/TLauncher.jar",
+            "iconName": "/home/daaln/.local/share/icons/minecraft-bloque.svg",
+            "name": "Minecraft"
+        },
+        {
+            "appId": "thunar",
+            "appKey": "thunar",
+            "command": "thunar",
+            "iconName": "org.xfce.thunar",
+            "name": "Thunar File Manager"
+        },
+        {
+            "appId": "steam",
+            "appKey": "steam",
+            "command": "/usr/bin/steam",
+            "iconName": "steam",
+            "name": "Steam"
+        },
+        {
+            "appId": "kitty",
+            "appKey": "kitty",
+            "command": "kitty",
+            "iconName": "kitty",
+            "name": "kitty"
+        },
+        {
+            "appId": "org.vinegarhq.Sober",
+            "appKey": "pinned-org.vinegarhq.sober-1791768673187-6",
+            "command": "/usr/bin/flatpak run --branch=stable --arch=x86_64 --command=sober --file-forwarding org.vinegarhq.Sober -- @@u @@",
+            "iconName": "/home/daaln/.local/share/icons/roblox-azul.svg",
+            "name": "Sober"
+        },
+        {
+            "appId": "brave-hnpfjngllnobngcgfapefoaidbinmjnm-Default",
+            "appKey": "pinned-brave-hnpfjngllnobngcgfapefoaidbinmjnm-default-1791768967395-7",
+            "command": "/opt/brave-bin/brave --profile-directory=Default --app-id=hnpfjngllnobngcgfapefoaidbinmjnm",
+            "iconName": "/home/daaln/.local/share/icons/hicolor/512x512/apps/brave-hnpfjngllnobngcgfapefoaidbinmjnm-Default.png",
+            "name": "WhatsApp Web"
+        },
+        {
+            "appId": "oracle-sqldeveloper",
+            "appKey": "pinned-oracle-sqldeveloper",
+            "command": "gtk-launch oracle-sqldeveloper",
+            "iconName": "/home/daaln/.local/share/icons/oracle-sin-fondo.png",
+            "name": "Oracle SQL Developer"
+        }
+    ]
+}
