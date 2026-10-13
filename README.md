@@ -25,3 +25,15 @@ Vista previa: `bash install.sh --dry-run`. Restauración: `bash install.sh --app
 
 ## Seguridad
 No incluye contraseñas, sesiones de cuentas ni archivos de juegos de forma intencional.
+
+## Instalador ArkLinux v2
+
+Comandos disponibles:
+
+- `bash install.sh --check-deps`: comprobar dependencias.
+- `bash install.sh --install-deps`: instalar dependencias con confirmación.
+- `bash install.sh --dry-run`: simular la restauración.
+- `bash install.sh --apply`: restaurar las configuraciones.
+
+IMPORTANTE: probar primero en una instalación nueva de Arch Linux.
+El instalador no configura automáticamente todos los servicios ni instala los juegos.

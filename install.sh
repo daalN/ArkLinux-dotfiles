@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# ArkLinux - Restaurador seguro de configuraciones (v1)
-# No instala paquetes ni modifica el sistema hasta usar --apply.
+# ArkLinux - Restaurador seguro de configuraciones y dependencias (v2)
+# No cambia nada sin un modo explicito y una confirmacion.
 set -Eeuo pipefail
 
 ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)"
@@ -13,15 +13,18 @@ ArkLinux - restaurador de configuraciones
   bash install.sh                 Muestra lo que se restauraria (sin cambios)
   bash install.sh --dry-run       Igual que arriba
   bash install.sh --apply         Restaura, previa confirmacion y con respaldos
+  bash install.sh --check-deps    Revisa paquetes necesarios, sin cambios
+  bash install.sh --install-deps  Instala paquetes faltantes, previa confirmacion
   bash install.sh --help          Muestra esta ayuda
 
-No instala paquetes ni modifica configuraciones del sistema (root).
+--install-deps utiliza sudo pacman -Syu: puede actualizar todo Arch Linux.
+No activa servicios ni modifica configuraciones de sistema (root).
 Se recomienda usarlo en una instalacion nueva de Arch Linux.
 HELP
 }
 
 case "$MODE" in
-  --dry-run|--apply) ;;
+  --dry-run|--apply|--check-deps|--install-deps) ;;
   -h|--help) usage; exit 0 ;;
   *) usage >&2; exit 2 ;;
 esac
@@ -30,12 +33,76 @@ if [[ ! -f /etc/arch-release ]]; then
   echo 'ERROR: este restaurador fue creado para Arch Linux.' >&2
   exit 1
 fi
-if [[ ! -d "$ROOT/.config/hypr" || ! -d "$ROOT/.config/quickshell" ]]; then
-  echo 'ERROR: faltan .config/hypr o .config/quickshell en el repositorio.' >&2
-  exit 1
-fi
 if [[ $EUID -eq 0 ]]; then
   echo 'ERROR: no ejecutes este script con sudo o como root.' >&2
+  exit 1
+fi
+
+# Comprobar o instalar dependencias por separado, sin tocar las dotfiles.
+if [[ "$MODE" == --check-deps || "$MODE" == --install-deps ]]; then
+  list="$ROOT/paquetes/escritorio.txt"
+  if [[ ! -f "$list" ]]; then
+    printf 'ERROR: falta el archivo de dependencias: %s\n' "$list" >&2
+    exit 1
+  fi
+  if ! command -v pacman >/dev/null 2>&1; then
+    echo 'ERROR: pacman no esta disponible.' >&2
+    exit 1
+  fi
+
+  declare -a missing=()
+  declare -A seen=()
+  total=0
+  while IFS= read -r package || [[ -n "$package" ]]; do
+    package="${package%$'\r'}"
+    [[ -z "$package" || "$package" == \#* ]] && continue
+    if [[ ! "$package" =~ ^[a-zA-Z0-9_+@.\-]+$ ]]; then
+      printf 'ERROR: nombre de paquete no valido: %q\n' "$package" >&2
+      exit 1
+    fi
+    if [[ -n "${seen[$package]+yes}" ]]; then continue; fi
+    seen[$package]=1
+    total=$((total + 1))
+    if pacman -Qq -- "$package" >/dev/null 2>&1; then
+      printf '  OK:     %s\n' "$package"
+    else
+      printf '  FALTA:  %s\n' "$package"
+      missing+=("$package")
+    fi
+  done < "$list"
+  if (( total == 0 )); then
+    echo 'ERROR: lista de dependencias vacia.' >&2
+    exit 1
+  fi
+  printf '\nPaquetes en lista: %d | Faltantes: %d\n' "$total" "${#missing[@]}"
+  if [[ "$MODE" == --check-deps ]]; then
+    echo 'SIMULACION: no se instalo nada.'
+    exit 0
+  fi
+  if (( ${#missing[@]} == 0 )); then
+    echo 'Ya estan instaladas todas las dependencias de esta lista.'
+    exit 0
+  fi
+  if ! command -v sudo >/dev/null 2>&1; then
+    echo 'ERROR: falta sudo; instala las dependencias manualmente.' >&2
+    exit 1
+  fi
+  printf '%s\n' '' \
+    'AVISO: se ejecutara sudo pacman -Syu --needed con los paquetes faltantes.' \
+    'En Arch Linux -Syu puede actualizar tambien otros paquetes del sistema.'
+  printf 'Escribe INSTALAR para continuar: '
+  read -r answer
+  if [[ "$answer" != INSTALAR ]]; then
+    echo 'Cancelado. No se instalaron paquetes.'
+    exit 0
+  fi
+  sudo pacman -Syu --needed -- "${missing[@]}"
+  printf '%s\n' 'Dependencias procesadas. Queda verificar servicios y restaurar configuraciones.'
+  exit 0
+fi
+
+if [[ ! -d "$ROOT/.config/hypr" || ! -d "$ROOT/.config/quickshell" ]]; then
+  echo 'ERROR: faltan .config/hypr o .config/quickshell en el repositorio.' >&2
   exit 1
 fi
 
@@ -166,11 +233,11 @@ if [[ -f "$ROOT/assets/wallpapers/fondo-actual.jpg" ]]; then
   copy_one "$ROOT/assets/wallpapers/fondo-actual.jpg" 'Pictures/Wallpapers/ArkLinux/fondo-actual.jpg'
 fi
 
-printf '\nRESTauracion de archivos finalizada.\n'
+printf '\nRestauracion de archivos finalizada.\n'
 printf '  Archivos copiados: %s\n  Archivos anteriores respaldados: %s\n  Enlaces omitidos: %s\n' \
   "$copied" "$backed_up" "$skipped_links"
 printf '  Carpeta de respaldo: %s\n' "$BACKUP"
 echo
-printf '%s\n' 'Pendiente: instalar Hyprland, Quickshell/Lucid y sus dependencias.' \
+printf '%s\n' 'Antes de restaurar, puedes revisar dependencias: bash install.sh --check-deps' \
   'Revisar rutas /home/daaln/ en lanzadores, dock y fondo de pantalla.' \
   'Reiniciar sesion despues de comprobar la configuracion.'
