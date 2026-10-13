@@ -1,0 +1,5 @@
+# written by lucid settings > environment
+[Icon Theme]
+Name=Default
+Comment=Default Cursor Theme
+Inherits=sweet-cursors
